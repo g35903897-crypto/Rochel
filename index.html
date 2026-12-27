@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rochel ❤️</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(#ffe0ed,#fff5f8);
+  font-family:Arial,sans-serif;
+  text-align:center;
+  color:#e8437d;
+  overflow:hidden;
+}
+h1 { font-size:27px; }
+p { color:#a83c68; }
+.screen { display:none; padding:35px 15px; }
+.active { display:block; }
+button {
+  border:0;
+  border-radius:25px;
+  padding:13px 25px;
+  margin:8px;
+  background:#ff5795;
+  color:white;
+  font-size:17px;
+  cursor:pointer;
+}
+input {
+  padding:13px;
+  border:2px solid pink;
+  border-radius:20px;
+  text-align:center;
+  font-size:17px;
+}
+#stickman {
+  font-size:65px;
+  transition:transform .2s;
+  margin:35px auto 10px;
+}
+#world {
+  height:180px;
+  position:relative;
+  margin:25px auto;
+  border-bottom:5px solid #69b879;
+  max-width:500px;
+}
+#player {
+  position:absolute;
+  bottom:0;
+  left:10px;
+  font-size:55px;
+  transition:left .15s;
+}
+#gift {
+  position:absolute;
+  right:10px;
+  bottom:0;
+  font-size:65px;
+  cursor:pointer;
+}
+.controls { margin-top:15px; }
+.controls button { font-size:25px; padding:12px 23px; }
+#flowers {
+  font-size:65px;
+  animation:pop .7s ease;
+}
+@keyframes pop {
+  from {transform:scale(0);}
+  to {transform:scale(1);}
+}
+#box { font-size:90px; }
+.heart {
+  position:fixed;
+  top:-30px;
+  animation:fall 5s linear infinite;
+  pointer-events:none;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<section id="one" class="screen active">
+<h1>Hey there! ❤️</h1>
+<div id="stickman">🧍🏻‍♂️</div>
+<h2>What is your name?</h2>
+<input id="name" placeholder="Type your name...">
+<br>
+<button onclick="start()">ENTER ❤️</button>
+</section>
+
+<section id="two" class="screen">
+<h1>Welcome, Baby Rochel! 💗</h1>
+<p>Help me find something special for you!</p>
+<div id="world">
+<div id="player">🚶🏻‍♂️</div>
+<div id="gift">🎁</div>
+</div>
+<h3>Move the stickman to the gift box!</h3>
+<div class="controls">
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+</div>
+</section>
+
+<section id="three" class="screen">
+<h1>Wait, Baby Rochel! 💕</h1>
+<div id="box">🎁</div>
+<h2>Will you open my present?</h2>
+<button onclick="openGift()">YES ❤️</button>
+<button onclick="noGift()">NO 💔</button>
+<p id="response"></p>
+</section>
+
+<section id="four" class="screen">
+<h1>Surprise, Baby Rochel! 🌷</h1>
+<div id="flowers">🌷🌷🌷<br>💐</div>
+<h1>I LOVE YOU, ROCHEL! ❤️</h1>
+<div style="font-size:65px">🧍🏻‍♂️💗🌷</div>
+<p>You deserve all the beautiful things in this world.</p>
+<h2>😘💋</h2>
+</section>
+
+<script>
+let position=10;
+let opened=false;
+
+function show(id) {
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function start() {
+ let name=document.getElementById('name').value.trim();
+ if(name.toLowerCase()==='rochel') {
+   show('two');
+ } else {
+   alert('Oops! Please enter Rochel ❤️');
+ }
+}
+
+function move(direction) {
+ if(opened) return;
+ position=Math.max(0,Math.min(85,position+direction*12));
+ document.getElementById('player').style.left=position+'%';
+ if(position>=75) {
+   opened=true;
+   setTimeout(()=>show('three'),400);
+ }
+}
+
+function openGift() {
+ document.getElementById('box').innerHTML='🎁✨';
+ setTimeout(()=>{
+   show('four');
+   hearts();
+ },700);
+}
+
+function noGift() {
+ document.getElementById('response').innerHTML=
+ 'Aww 🥺 Are you sure? I prepared this just for you!';
+}
+
+function hearts() {
+ for(let i=0;i<25;i++) {
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDelay=Math.random()*4+'s';
+  document.body.appendChild(h);
+ }
+}
+</script>
+</body>
+</html>
